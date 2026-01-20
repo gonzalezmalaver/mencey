@@ -1,0 +1,18 @@
+# robots.txt for Mencey Capital Management SA
+
+User-agent: *
+Allow: /
+
+# Sitemap location (update with your actual domain)
+Sitemap: https://mencey.ch/sitemap.xml
+
+# Disallow crawling of sensitive directories (if any)
+Disallow: /assets/
+Disallow: /*.js$
+Disallow: /*.css$
+
+# Allow crawling of images
+Allow: /assets/img/
+
+# Crawl delay (optional, helps with server load)
+Crawl-delay: 1

@@ -1,0 +1,568 @@
+/**
+ * Mencey Capital Management SA - Stylesheet
+ * Optimized for production with responsive design
+ */
+
+/* ==================== FONTS ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;600;700&display=swap');
+
+/* ==================== RESET & BASE ==================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #ffffff;
+    color: #1e293b;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    line-height: 1.6;
+}
+
+/* ==================== NAVBAR ==================== */
+.navbar {
+    width: 100%;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.company-logo {
+    height: 45px;
+    width: auto;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.company-logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-item {
+    color: #1e293b;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #f1c40f 0%, #f39c12 100%);
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover {
+    color: #f1c40f;
+}
+
+.nav-item:hover::after {
+    width: 100%;
+}
+
+.nav-item:focus-visible {
+    outline: 2px solid #f1c40f;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ==================== HEADER SECTION ==================== */
+.header-section {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), 
+                url('../img/ginebra.webp') center top / cover no-repeat;
+    /* Fallback for browsers that don't support WebP */
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), 
+                url('../img/ginebra.jpg') center top / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-overlay {
+    text-align: center;
+    color: white;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    max-width: 90%;
+}
+
+.company-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.2;
+    animation: fadeInUp 0.8s ease;
+}
+
+.company-subtitle {
+    font-size: 1.1rem;
+    font-weight: 400;
+    border-top: 2px solid #f1c40f;
+    padding-top: 15px;
+    display: inline-block;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+/* ==================== MODAL ==================== */
+.info-card-hover {
+    position: absolute;
+    width: 85%;
+    max-width: 500px;
+    background: white;
+    padding: 0;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(15px) scale(0.96);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+    pointer-events: none;
+    top: 50%;
+    left: 50%;
+    max-height: 80vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.info-card-hover.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+/* Scrollbar styling */
+.info-card-hover::-webkit-scrollbar {
+    width: 6px;
+}
+
+.info-card-hover::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.info-card-hover::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.info-card-hover::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.modal-close:hover {
+    background: #f1c40f;
+    transform: rotate(90deg);
+}
+
+.modal-close svg {
+    color: #1e293b;
+}
+
+#modal-content {
+    padding: 30px;
+}
+
+.modal-image-container {
+    width: calc(100% + 60px);
+    height: 200px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    margin: -30px -30px 25px -30px;
+    position: relative;
+}
+
+.modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.info-card-hover:hover .modal-image {
+    transform: scale(1.05);
+}
+
+.modal-image-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to top, white, transparent);
+}
+
+/* ==================== MODAL CONTENT ==================== */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #1e293b;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #f1c40f 0%, #f39c12 100%);
+    border-radius: 2px;
+}
+
+.card-text {
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.card-text:last-child {
+    margin-bottom: 0;
+}
+
+.clean-list {
+    list-style: none;
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: #475569;
+    margin-top: 12px;
+}
+
+.clean-list li {
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.clean-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+	top: 50%;
+    transform: translateY(-50%);
+    color: #f1c40f;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.contact-link {
+    color: #f1c40f;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    position: relative;
+}
+
+.contact-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #f1c40f;
+    transition: width 0.3s ease;
+}
+
+.contact-link:hover::after {
+    width: 100%;
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #e2e8f0;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-text {
+    font-size: 11px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== RESPONSIVE - TABLETS ==================== */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 0 30px;
+    }
+    
+    .company-title {
+        font-size: 2.5rem;
+    }
+    
+    .info-card-hover {
+        width: 90%;
+        max-width: 480px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 20px;
+        height: 70px;
+    }
+    
+    .company-logo {
+        height: 38px;
+    }
+    
+    .nav-links {
+        gap: 20px;
+    }
+    
+    .nav-item {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+    
+    .company-title {
+        font-size: 2rem;
+    }
+    
+    .company-subtitle {
+        font-size: 0.95rem;
+        padding-top: 12px;
+    }
+    
+    .info-card-hover {
+        width: 92%;
+        max-height: 75vh;
+    }
+    
+    #modal-content {
+        padding: 25px;
+    }
+    
+    .modal-image-container {
+        width: calc(100% + 50px);
+        height: 160px;
+        margin: -25px -25px 20px -25px;
+    }
+    
+    .section-title {
+        font-size: 1.4rem;
+    }
+    
+    .footer {
+        height: 50px;
+    }
+    
+    .footer-text {
+        font-size: 10px;
+    }
+}
+
+/* ==================== RESPONSIVE - MOBILE ==================== */
+@media (max-width: 480px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 15px 20px;
+        gap: 12px;
+    }
+    
+    .logo-container {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .company-logo {
+        height: 35px;
+    }
+    
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .nav-item {
+        font-size: 0.65rem;
+        padding: 5px 0;
+    }
+    
+    .company-title {
+        font-size: 1.6rem;
+    }
+    
+    .company-subtitle {
+        font-size: 0.85rem;
+        padding-top: 10px;
+    }
+    
+    .info-card-hover {
+        width: 95%;
+        max-height: 72vh;
+    }
+    
+    #modal-content {
+        padding: 20px;
+    }
+    
+    .modal-image-container {
+        width: calc(100% + 40px);
+        height: 140px;
+        margin: -20px -20px 18px -20px;
+    }
+    
+    .modal-close {
+        width: 32px;
+        height: 32px;
+        top: 12px;
+        right: 12px;
+    }
+    
+    .section-title {
+        font-size: 1.2rem;
+    }
+    
+    .card-text {
+        font-size: 0.85rem;
+    }
+    
+    .footer-text {
+        font-size: 9px;
+        text-align: center;
+        padding: 0 10px;
+    }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+    .navbar,
+    .info-card-hover,
+    .modal-close {
+        display: none !important;
+    }
+    
+    body {
+        height: auto;
+        overflow: visible;
+    }
+    
+    .header-section {
+        page-break-inside: avoid;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .nav-item::after {
+        background: currentColor;
+    }
+    
+    .info-card-hover {
+        border: 2px solid currentColor;
+    }
+}
